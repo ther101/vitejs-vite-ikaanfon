@@ -1,0 +1,275 @@
+import React, { useState } from 'react';
+import { Zap, BatteryCharging, Waves, Phone, Menu, X, CheckCircle, Home, Hammer, ArrowRight } from 'lucide-react';
+
+const App = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
+
+  const scrollToSection = (id) => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+    setIsMenuOpen(false);
+  };
+
+  return (
+    <div className="font-sans text-gray-800 bg-gray-50 min-h-screen flex flex-col">
+      {/* Navigation */}
+      <nav className="bg-slate-900 text-white sticky top-0 z-50 shadow-lg">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-20">
+            {/* Logo */}
+            <div className="flex-shrink-0 flex items-center gap-2 cursor-pointer" onClick={() => window.scrollTo(0,0)}>
+              <div className="bg-yellow-500 p-2 rounded-full">
+                <Zap className="h-6 w-6 text-slate-900 fill-current" />
+              </div>
+              <span className="font-bold text-2xl tracking-tight">Spark<span className="text-yellow-500">Electrical</span></span>
+            </div>
+
+            {/* Desktop Menu */}
+            <div className="hidden md:flex space-x-8 items-center">
+              <button onClick={() => scrollToSection('services')} className="hover:text-yellow-400 transition">Services</button>
+              <button onClick={() => scrollToSection('about')} className="hover:text-yellow-400 transition">About</button>
+              <button onClick={() => scrollToSection('blog')} className="hover:text-yellow-400 transition">Blog</button>
+              <button 
+                onClick={() => scrollToSection('contact')}
+                className="bg-yellow-500 text-slate-900 px-5 py-2 rounded-md font-bold hover:bg-yellow-400 transition transform hover:-translate-y-0.5"
+              >
+                Get a Quote
+              </button>
+            </div>
+
+            {/* Mobile Menu Button */}
+            <div className="md:hidden flex items-center">
+              <button onClick={toggleMenu} className="text-gray-300 hover:text-white focus:outline-none">
+                {isMenuOpen ? <X className="h-8 w-8" /> : <Menu className="h-8 w-8" />}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Mobile Menu Dropdown */}
+        {isMenuOpen && (
+          <div className="md:hidden bg-slate-800 pb-4 px-4">
+            <div className="flex flex-col space-y-3 pt-4">
+              <button onClick={() => scrollToSection('services')} className="text-left text-lg font-medium hover:text-yellow-400">Services</button>
+              <button onClick={() => scrollToSection('about')} className="text-left text-lg font-medium hover:text-yellow-400">About Us</button>
+              <button onClick={() => scrollToSection('blog')} className="text-left text-lg font-medium hover:text-yellow-400">Blog</button>
+              <button onClick={() => scrollToSection('contact')} className="bg-yellow-500 text-slate-900 py-3 rounded font-bold text-center mt-2">Get a Quote</button>
+            </div>
+          </div>
+        )}
+      </nav>
+
+      {/* Hero Section */}
+      <div className="bg-slate-900 text-white relative overflow-hidden">
+        {/* Abstract background element */}
+        <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-yellow-500 opacity-10 rounded-full blur-3xl"></div>
+        
+        <div className="max-w-6xl mx-auto px-4 py-20 md:py-32 sm:px-6 lg:px-8 relative z-10">
+          <div className="md:w-2/3">
+            <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
+              Small Company, <br />
+              <span className="text-yellow-500">Big Service.</span>
+            </h1>
+            <p className="text-xl md:text-2xl text-gray-300 mb-8 max-w-2xl">
+              We specialize in residential upgrades. From panel heavy-ups to EV chargers and hot tubs, we power your home safely.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <button 
+                onClick={() => scrollToSection('contact')}
+                className="bg-yellow-500 text-slate-900 px-8 py-4 rounded-lg font-bold text-lg hover:bg-yellow-400 transition shadow-lg flex items-center justify-center gap-2"
+              >
+                <Phone className="h-5 w-5" />
+                Book Service
+              </button>
+              <button 
+                onClick={() => scrollToSection('services')}
+                className="bg-transparent border-2 border-white text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-white hover:text-slate-900 transition flex items-center justify-center"
+              >
+                View Services
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Services Section */}
+      <section id="services" className="py-20 bg-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Residential Specialties</h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              We don't chase commercial contracts. We focus 100% on keeping your home's electrical system modern, safe, and ready for anything.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {/* Service 1 */}
+            <div className="bg-gray-50 rounded-2xl p-8 hover:shadow-xl transition border border-gray-100 group">
+              <div className="bg-blue-100 w-16 h-16 rounded-xl flex items-center justify-center mb-6 group-hover:bg-blue-600 transition duration-300">
+                <Hammer className="h-8 w-8 text-blue-600 group-hover:text-white transition duration-300" />
+              </div>
+              <h3 className="text-2xl font-bold mb-3 text-slate-900">Panel Upgrades</h3>
+              <p className="text-gray-600 mb-4">
+                Is your panel full or outdated? We perform heavy-ups and panel replacements to ensure your home can handle modern appliances safely.
+              </p>
+            </div>
+
+            {/* Service 2 */}
+            <div className="bg-gray-50 rounded-2xl p-8 hover:shadow-xl transition border border-gray-100 group">
+              <div className="bg-green-100 w-16 h-16 rounded-xl flex items-center justify-center mb-6 group-hover:bg-green-600 transition duration-300">
+                <BatteryCharging className="h-8 w-8 text-green-600 group-hover:text-white transition duration-300" />
+              </div>
+              <h3 className="text-2xl font-bold mb-3 text-slate-900">EV Chargers</h3>
+              <p className="text-gray-600 mb-4">
+                Got a new electric car? We install Level 2 chargers directly in your garage or driveway for fast, reliable overnight charging.
+              </p>
+            </div>
+
+            {/* Service 3 */}
+            <div className="bg-gray-50 rounded-2xl p-8 hover:shadow-xl transition border border-gray-100 group">
+              <div className="bg-cyan-100 w-16 h-16 rounded-xl flex items-center justify-center mb-6 group-hover:bg-cyan-600 transition duration-300">
+                <Waves className="h-8 w-8 text-cyan-600 group-hover:text-white transition duration-300" />
+              </div>
+              <h3 className="text-2xl font-bold mb-3 text-slate-900">Hot Tub Hookups</h3>
+              <p className="text-gray-600 mb-4">
+                Relax safely. We handle the complex wiring and GFCI protection needed to get your new backyard spa up and bubbling.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="py-20 bg-slate-900 text-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row items-center gap-12">
+            <div className="md:w-1/2">
+               <div className="inline-block bg-yellow-500 text-slate-900 font-bold px-3 py-1 rounded-full text-sm mb-4">
+                About Us
+              </div>
+              <h2 className="text-3xl md:text-4xl font-bold mb-6">Reliable, Local, & Service-Focused.</h2>
+              <p className="text-lg text-gray-300 mb-6 leading-relaxed">
+                At Spark Electrical, we believe in doing one thing and doing it perfectly: residential service. We aren't a massive corporation; we are a dedicated team focused on keeping your home's power safe.
+              </p>
+              <p className="text-lg text-gray-300 mb-8 leading-relaxed">
+                Whether you need a heavy-up on your electrical panel or you're looking to install a new EV charger, we have the expertise to get it done right the first time. We pride ourselves on clear communication, clean work sites, and safety above all else.
+              </p>
+              
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {['Licensed & Insured', 'Upfront Pricing', 'Residential Specialists', 'Clean Work Site'].map((item) => (
+                  <div key={item} className="flex items-center gap-2">
+                    <CheckCircle className="text-yellow-500 h-5 w-5" />
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="md:w-1/2 relative">
+               {/* Decorative card mimicking an image placeholder */}
+               <div className="bg-slate-800 border-2 border-slate-700 rounded-2xl p-8 transform rotate-2 hover:rotate-0 transition duration-500">
+                  <Home className="h-16 w-16 text-yellow-500 mb-4" />
+                  <h3 className="text-2xl font-bold mb-2">Your Home is Our Priority</h3>
+                  <p className="text-gray-400">
+                    "We understand that modern homes have modern demands. We're here to help you upgrade safely."
+                  </p>
+                  <div className="mt-6 flex items-center gap-3">
+                    <div className="h-10 w-10 bg-gray-600 rounded-full flex items-center justify-center font-bold">SE</div>
+                    <div>
+                      <div className="font-bold">Spark Electrical Team</div>
+                      <div className="text-sm text-gray-500">Service Specialists</div>
+                    </div>
+                  </div>
+               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Blog Preview Section */}
+      <section id="blog" className="py-20 bg-gray-50">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-slate-900">Latest Insights</h2>
+          </div>
+          
+          <div className="bg-white rounded-2xl shadow-sm hover:shadow-md transition overflow-hidden border border-gray-100">
+            <div className="p-8">
+              <div className="text-sm text-blue-600 font-bold mb-2 uppercase tracking-wide">Featured Article</div>
+              <h3 className="text-2xl font-bold mb-4 text-slate-900">Is Your Home’s Electrical Panel Ready for Your New Toys?</h3>
+              <p className="text-gray-600 mb-6">
+                Congratulations! You’ve finally bought that electric vehicle or hot tub. But there is one crucial question you need to ask first: Can my electrical panel handle the load? Think of your panel as the heart of your home...
+              </p>
+              <button className="text-slate-900 font-bold flex items-center gap-2 hover:text-blue-600 transition">
+                Read Full Article <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="py-20 bg-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-blue-600 rounded-3xl p-8 md:p-16 text-center text-white shadow-2xl relative overflow-hidden">
+            <div className="relative z-10">
+              <h2 className="text-3xl md:text-5xl font-bold mb-6">Need an upgrade?</h2>
+              <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
+                Contact Spark Electrical today. We'll give you an honest assessment and a fair price.
+              </p>
+              
+              <div className="bg-white rounded-xl p-6 max-w-md mx-auto text-slate-900 shadow-lg text-left">
+                <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
+                  <div>
+                    <label className="block text-sm font-bold mb-1">Name</label>
+                    <input type="text" className="w-full bg-gray-100 border-0 rounded p-3 focus:ring-2 focus:ring-blue-500" placeholder="Your Name" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-bold mb-1">Service Needed</label>
+                    <select className="w-full bg-gray-100 border-0 rounded p-3 focus:ring-2 focus:ring-blue-500">
+                      <option>Panel Upgrade</option>
+                      <option>EV Charger Installation</option>
+                      <option>Hot Tub Hookup</option>
+                      <option>General Repair</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-bold mb-1">Phone / Email</label>
+                    <input type="text" className="w-full bg-gray-100 border-0 rounded p-3 focus:ring-2 focus:ring-blue-500" placeholder="How can we reach you?" />
+                  </div>
+                  <button className="w-full bg-yellow-500 hover:bg-yellow-400 text-slate-900 font-bold py-3 rounded transition shadow-md">
+                    Request Call Back
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-slate-900 text-gray-400 py-12 border-t border-slate-800">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+          <div className="flex items-center gap-2">
+            <div className="bg-gray-700 p-1 rounded-full">
+              <Zap className="h-5 w-5 text-yellow-500 fill-current" />
+            </div>
+            <span className="font-bold text-white text-xl">Spark<span className="text-yellow-500">Electrical</span></span>
+          </div>
+          <div className="text-sm">
+            © {new Date().getFullYear()} Spark Electrical. All rights reserved.
+          </div>
+          <div className="flex space-x-6">
+            <a href="#" className="hover:text-white transition">Privacy</a>
+            <a href="#" className="hover:text-white transition">Terms</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
